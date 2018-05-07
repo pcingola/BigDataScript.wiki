@@ -38,6 +38,65 @@ Bds checks every few minutes if all tasks are still running in the cluster. If a
 1. If any PID is **not** found, then a "missing counter" is incremented.
 1. When the "missing counter" reaches a value (default is 3), the task is declared as missing and a fatal error is issued.
 
+# Debug example
+
+Here is an example of debugging a "Task disappeared" error:
+
+First, you need to run `bds` in debug mode and redirect the output to a log file:
+```
+bds -d myscript.bds 2>&1 | tee myscript.log
+```
+
+Then you can analyze the file. In this example, we see the follwoing events:
+
+* A task is run and bds creates a shell script file
+```
+Task: Saving file '/nethome/axy148/convertBAM2BW.bds.20180503_145643_806/task.convertBAM2BW.convert_bam.line_59.id_3.sh'
+```
+
+* bds runs the proper command to schedule the job. Note that in this case "generic cluster" is configured:
+```
+ExecutionerClusterGeneric 'ClusterGeneric[19]': Running task convertBAM2BW.bds.20180503_145643_806/task.convertBAM2BW.convert_bam.line_59.id_3
+ExecutionerClusterGeneric 'ClusterGeneric[19]': Custom script command line arguments:
+                0       /home/user/BigDataScript/config/clusterGeneric_LSF/run_4.sh
+                1       bbc
+                2       86400
+                3       5
+                4       4194304
+                5       bigmem
+                ....
+CmdLocal: Executing  /home/user/BigDataScript/config/clusterGeneric_LSF/run_4.sh bbc 86400 5 4194304...
+```
+
+* then bds parses the output of the command in order to find the PID. In this case `pidRegex` was not configured, so bds used the whole line:
+```
+CmdCluster 'convertBAM2BW.bds.20180503_145643_806/task.convertBAM2BW.convert_bam.line_59.id_3': Reading PID line 'Job <16302580> is submitted'
+ExecutionerClusterGeneric 'ClusterGeneric[19]': No PID regex configured in (missing pidRegex entry in config file?). Using whole line
+```
+**Problem:** bds is telling you that since you didn't configure `pidRegex`, the PID will be `Job <16302580> is submitted` which is incorrect, since you only want `16302580` as  PID.
+
+* Once the task is running on the cluster, bds checks if the task is still there every few minutes. So, bds runs a 'stat' command and parses the output:
+```
+Executing command. Arguments: [/home/user/BigDataScript/config/clusterGeneric_LSF/stat.pl]
+ExecutionerClusterGeneric 'ClusterGeneric[19]': CheckTasksRunningCluster:Parsing line:  16302580  axy148  RUN   bigmem     login3      5*n128      *.id_3.sh'
+ExecutionerClusterGeneric 'ClusterGeneric[19]': CheckTasksRunningCluster:       Adding ID (column number 0): '16302580'
+```
+
+* *Problem:** So in your case, the PID found by your 'stat' command was `16302580`, but
+the PID parsed when the task was scheduled, was different:
+```
+WARNING: Task PID 'Job <16302580> is submitted to queue <bigmem>.' not found for task 'convertBAM2BW.bds.20180503_145643_806/task.convertBAM2BW.convert_bam.line_59.id_3'. Incrementing 'missing counter': 1 (max. allowed 3)
+```
+* The counter is incremented. When the counter reaches 3/3 the task is declared missing and bd issues a fatal error:
+
+```
+WARNING: Task PID 'Job <16302580> is submitted to queue <bigmem>.' not found for task 'convertBAM2BW.bds.20180503_145643_806/task.convertBAM2BW.convert_bam.line_59.id_3'. Incrementing 'missing counter': 4 (max. allowed 3)
+
+Fatal error: myscript.bds, line 62, pos 9. Task/s failed.
+```
+
+
+
 
 
 
