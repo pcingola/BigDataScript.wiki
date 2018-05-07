@@ -11,6 +11,12 @@ For this reason, `bds` performs active monitoring, to ensure that tasks are stil
 **Incorrect `bds.config`**: Sometimes, the mechanism that `bds` uses to check tasks is not properly configured in your `bds.config`.
 In this case, `bds` is unable to find the tasks even though they are running on the cluster which leads to the fatal error `Task disappeared from cluster's queue`
 
+
+### Definitions:
+
+_taskID_: This is the unique task that bds uses internally to identify tasks.
+_PID_: This is the processID / jobID that the cluster management system uses to identify the processes/jobs running in the cluster.
+
 ### How does task execution mechanism work?
 
 Here is how bds executes tasks on clusters:
