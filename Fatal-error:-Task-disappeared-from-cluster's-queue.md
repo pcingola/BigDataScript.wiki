@@ -47,7 +47,8 @@ First, you need to run `bds` in debug mode and redirect the output to a log file
 bds -d myscript.bds 2>&1 | tee myscript.log
 ```
 
-Then you can analyze the file. In this example, we see the follwoing events:
+Then you analyze the log file.
+In this example, we see the follwoing events:
 
 * A task is run and bds creates a shell script file
 ```
