@@ -84,7 +84,7 @@ ExecutionerClusterGeneric 'ClusterGeneric[19]': CheckTasksRunningCluster:    �
 ```
 
 * **Found Problem:** So in your case, the PID found by your 'stat' command was `18943025`, but
-the PID parsed when the task was scheduled, was different:
+the PID parsed when the task was scheduled, was different (the whole line: `Job <18943025> is submitted`)
 ```
 WARNING: Task PID 'Job <18943025> is submitted to queue <queuename>.' not found for task 'myscript.bds.20180503_145643_806/task.myscript.myfunction.line_59.id_3'. Incrementing 'missing counter': 1 (max. allowed 3)
 ```
