@@ -95,3 +95,5 @@ WARNING: Task PID 'Job <18943025> is submitted to queue <queuename>.' not found 
 
 Fatal error: myscript.bds, line 62, pos 9. Task/s failed.
 ```
+
+**Solution:** Make sure that `pidRegex`, `pidRegexCheckTaskRunning` and `pidColumnCheckTaskRunning` are properly configured in your `bds.config`.
