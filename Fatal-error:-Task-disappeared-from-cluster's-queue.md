@@ -51,7 +51,7 @@ Then you can analyze the file. In this example, we see the follwoing events:
 
 * A task is run and bds creates a shell script file
 ```
-Task: Saving file '/nethome/axy148/convertBAM2BW.bds.20180503_145643_806/task.convertBAM2BW.convert_bam.line_59.id_3.sh'
+Task: Saving file '/home/home/myscript.bds.20180503_145643_806/task.convertBAM2BW.convert_bam.line_59.id_3.sh'
 ```
 
 * bds runs the proper command to schedule the job. Note that in this case "generic cluster" is configured:
