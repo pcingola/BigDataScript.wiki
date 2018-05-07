@@ -73,7 +73,7 @@ CmdLocal: Executing  /home/user/BigDataScript/config/clusterGeneric_LSF/run_4.s
 CmdCluster 'myscript.bds.20180503_145643_806/task.myscript.myfunction.line_59.id_3': Reading PID line 'Job <18943025> is submitted'
 ExecutionerClusterGeneric 'ClusterGeneric[19]': No PID regex configured in (missing pidRegex entry in config file?). Using whole line
 ```
-**Problem:** bds is telling you that since you didn't configure `pidRegex`, the PID will be `Job <18943025> is submitted` which is incorrect, since you only want `18943025` as  PID.
+* **Found Problem:** bds is telling you that since you didn't configure `pidRegex`, the PID will be `Job <18943025> is submitted` which is incorrect, since you only want `18943025` as  PID.
 
 * Once the task is running on the cluster, bds checks if the task is still there every few minutes. So, bds runs a 'stat' command and parses the output:
 ```
@@ -82,7 +82,7 @@ ExecutionerClusterGeneric 'ClusterGeneric[19]': CheckTasksRunningCluster:Parsing
 ExecutionerClusterGeneric 'ClusterGeneric[19]': CheckTasksRunningCluster:       Adding ID (column number 0): '18943025'
 ```
 
-* *Problem:** So in your case, the PID found by your 'stat' command was `18943025`, but
+* **Found Problem:** So in your case, the PID found by your 'stat' command was `18943025`, but
 the PID parsed when the task was scheduled, was different:
 ```
 WARNING: Task PID 'Job <18943025> is submitted to queue <queuename>.' not found for task 'myscript.bds.20180503_145643_806/task.myscript.myfunction.line_59.id_3'. Incrementing 'missing counter': 1 (max. allowed 3)
